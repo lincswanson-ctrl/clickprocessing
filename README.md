@@ -60,14 +60,18 @@ This repository currently implements **Stage 0 foundation** for that path.
 
 1. Install deps: `corepack pnpm install`
 2. Copy env: `cp .env.example .env` (Windows PowerShell: `Copy-Item .env.example .env`)
+   - For Next.js API routes in `apps/web`, also copy required values into `apps/web/.env.local`
 3. Generate Prisma client: `corepack pnpm db:generate`
 4. Run apps: `corepack pnpm dev`
+5. Run local smoke checks: `corepack pnpm smoke:local`
 
 Ports:
 
 - web: `http://localhost:3000`
 - checkout: `http://localhost:3001`
 - admin: `http://localhost:3002`
+- web health: `http://localhost:3000/api/health`
+- legal drafts: `http://localhost:3000/privacy`, `http://localhost:3000/terms`
 
 ## Documentation
 

@@ -39,6 +39,9 @@ Working now:
 - local web/checkout/admin apps
 - dashboard analytics and recommendation scaffolding
 - Stripe webhook signature guard and normalization logic
+- webhook/connect persistence wiring to database (when `DATABASE_URL` is configured)
+- health endpoint (`/api/health`) with database check
+- draft privacy and terms pages
 - processor abstraction package structure
 
 Still needed for production pilot hardening:

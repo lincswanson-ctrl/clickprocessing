@@ -19,6 +19,22 @@ export default function HomePage() {
           </a>
         </div>
       </Card>
+
+      <div style={{ marginTop: 12 }}>
+        <Card title="Trust And Operations">
+          <ul>
+            <li>
+              <Link href="/privacy">Privacy Policy (Draft)</Link>
+            </li>
+            <li>
+              <Link href="/terms">Terms of Service (Draft)</Link>
+            </li>
+            <li>
+              <a href="/api/health">Health Endpoint</a>
+            </li>
+          </ul>
+        </Card>
+      </div>
     </AppShell>
   );
 }

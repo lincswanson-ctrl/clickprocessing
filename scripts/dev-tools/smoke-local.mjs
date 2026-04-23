@@ -1,7 +1,5 @@
 /* eslint-disable no-console */
 
-const checks = [];
-
 async function httpCheck(name, input) {
   const method = input.method ?? "GET";
   const headers = input.headers ?? {};
@@ -20,6 +18,7 @@ async function httpCheck(name, input) {
       status: "NETWORK_ERROR",
       ms: Date.now() - started,
       details: String(error),
+      body: "",
     };
   }
 
@@ -31,10 +30,23 @@ async function httpCheck(name, input) {
     status: response.status,
     ms,
     details: ok ? "ok" : `Unexpected response body: ${text.slice(0, 300)}`,
+    body: text,
   };
 }
 
-function addChecks() {
+function printResults(results) {
+  console.log("Local smoke test results:");
+  for (const result of results) {
+    const flag = result.ok ? "PASS" : "FAIL";
+    console.log(
+      `- ${flag} ${result.name} status=${result.status} time=${result.ms}ms ${result.details}`,
+    );
+  }
+}
+
+async function main() {
+  const checks = [];
+
   checks.push(
     httpCheck("web_home", {
       url: "http://localhost:3000",
@@ -48,6 +60,20 @@ function addChecks() {
         status === 200 &&
         text.includes("Merchant Dashboard") &&
         text.includes("Recommended Actions"),
+    }),
+  );
+  checks.push(
+    httpCheck("web_privacy_page", {
+      url: "http://localhost:3000/privacy",
+      assert: (status, text) =>
+        status === 200 && text.includes("Privacy Policy (Draft)"),
+    }),
+  );
+  checks.push(
+    httpCheck("web_terms_page", {
+      url: "http://localhost:3000/terms",
+      assert: (status, text) =>
+        status === 200 && text.includes("Terms of Service (Draft)"),
     }),
   );
   checks.push(
@@ -69,26 +95,13 @@ function addChecks() {
     }),
   );
   checks.push(
-    httpCheck("api_merchants_connect", {
-      url: "http://localhost:3000/api/merchants/connect",
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: {
-        merchantId: "merchant_demo",
-        authCode: "code_smoke",
-        redirectUri: "http://localhost:3000/callback",
-      },
+    httpCheck("api_health", {
+      url: "http://localhost:3000/api/health",
       assert: (status, text) => {
-        if (status !== 201) return false;
+        if (status !== 200 && status !== 503) return false;
         try {
           const parsed = JSON.parse(text);
-          return (
-            parsed?.ok === true &&
-            parsed?.connection?.processor === "stripe" &&
-            parsed?.lifecycleEvent?.type === "merchant_connected"
-          );
+          return typeof parsed?.ok === "boolean";
         } catch {
           return false;
         }
@@ -114,20 +127,61 @@ function addChecks() {
       },
     }),
   );
-}
 
-function printResults(results) {
-  console.log("Local smoke test results:");
-  for (const result of results) {
-    const flag = result.ok ? "PASS" : "FAIL";
-    console.log(
-      `- ${flag} ${result.name} status=${result.status} time=${result.ms}ms ${result.details}`,
+  const health = await httpCheck("api_health_probe_for_db", {
+    url: "http://localhost:3000/api/health",
+    assert: (status) => status === 200 || status === 503,
+  });
+
+  if (health.ok && health.status === 200) {
+    checks.push(
+      httpCheck("api_merchants_connect", {
+        url: "http://localhost:3000/api/merchants/connect",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: {
+          merchantId: "merchant_demo",
+          authCode: "code_smoke",
+          redirectUri: "http://localhost:3000/callback",
+        },
+        assert: (status, text) => {
+          if (status !== 201) return false;
+          try {
+            const parsed = JSON.parse(text);
+            return (
+              parsed?.ok === true &&
+              parsed?.connection?.processor === "stripe" &&
+              parsed?.lifecycleEvent?.type === "merchant_connected"
+            );
+          } catch {
+            return false;
+          }
+        },
+      }),
+    );
+  } else {
+    checks.push(
+      httpCheck("api_merchants_connect_db_not_ready", {
+        url: "http://localhost:3000/api/merchants/connect",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: {
+          merchantId: "merchant_demo",
+          authCode: "code_smoke",
+          redirectUri: "http://localhost:3000/callback",
+        },
+        assert: (status, text) => {
+          if (status !== 503) return false;
+          return text.includes("Database is not configured") || text.includes("requestId");
+        },
+      }),
     );
   }
-}
 
-async function main() {
-  addChecks();
   const results = await Promise.all(checks);
   printResults(results);
 
@@ -137,6 +191,13 @@ async function main() {
       `\n${failed.length} check(s) failed. Ensure local servers are running and env vars are set.`,
     );
     process.exitCode = 1;
+    return;
+  }
+
+  if (health.status === 503) {
+    console.log(
+      "\nSmoke checks passed in demo mode. Configure DATABASE_URL + running Postgres for full persistence checks.",
+    );
     return;
   }
 

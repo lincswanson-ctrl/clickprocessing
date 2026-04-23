@@ -13,6 +13,7 @@
     "typecheck": "corepack pnpm -r run typecheck",
     "test": "corepack pnpm -r run test",
     "smoke:local": "node scripts/dev-tools/smoke-local.mjs",
+    "smoke:deploy": "node scripts/dev-tools/smoke-deploy.mjs",
     "lint": "corepack pnpm -r run lint",
     "format": "prettier --write .",
     "db:generate": "corepack pnpm --filter @platform/db prisma:generate",

@@ -64,6 +64,10 @@ This repository currently implements **Stage 0 foundation** for that path.
 3. Generate Prisma client: `corepack pnpm db:generate`
 4. Run apps: `corepack pnpm dev`
 5. Run local smoke checks: `corepack pnpm smoke:local`
+6. Run deploy smoke checks (after deployment):
+   - set `WEB_BASE_URL` (required)
+   - set `CHECKOUT_BASE_URL`/`ADMIN_BASE_URL` (optional)
+   - run `corepack pnpm smoke:deploy`
 
 Ports:
 
@@ -84,3 +88,7 @@ Ports:
 - [Santa Barbara Outreach Kit](./docs/go-to-market/santa-barbara-outreach-kit.md)
 - [Pilot One-Pager Template](./docs/go-to-market/pilot-one-pager-template.md)
 - [Launch Readiness Checklist](./docs/go-to-market/launch-readiness-checklist.md)
+- [Deployment Env Matrix](./docs/deployment/environment-matrix.md)
+- [Render Deploy Guide](./docs/deployment/render-deploy.md)
+- [Vercel Deploy Guide](./docs/deployment/vercel-deploy.md)
+- [Go-Live Checklist](./docs/deployment/go-live-checklist.md)

@@ -77,3 +77,6 @@ Ports:
 - [Webhook Runbook](./docs/runbooks/webhook-ingestion.md)
 - [System Architecture (long form)](./docs/02-system-architecture.md)
 - [Data Model and Events](./docs/03-data-model-and-events.md)
+- [Santa Barbara Outreach Kit](./docs/go-to-market/santa-barbara-outreach-kit.md)
+- [Pilot One-Pager Template](./docs/go-to-market/pilot-one-pager-template.md)
+- [Launch Readiness Checklist](./docs/go-to-market/launch-readiness-checklist.md)

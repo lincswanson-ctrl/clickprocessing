@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProcessorName {
+  stripe
+  adyen
+  braintree
+  custom
+}
+
+enum PaymentStatus {
+  created
+  pending
+  succeeded
+  failed
+  retried
+  recovered
+  canceled
+}
+
+model Merchant {
+  id                  String               @id @default(cuid())
+  slug                String               @unique
+  legalName           String
+  email               String               @unique
+  isActive            Boolean              @default(true)
+  processor           ProcessorName
+  processorAccountId  String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  connections         MerchantConnection[]
+  payments            PaymentTransaction[]
+  events              PaymentEvent[]
+  recommendations     Recommendation[]
+}
+
+model MerchantConnection {
+  id              String        @id @default(cuid())
+  merchantId      String
+  processor       ProcessorName
+  accountId       String
+  connectedAt     DateTime      @default(now())
+  createdAt       DateTime      @default(now())
+  merchant        Merchant      @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, processor])
+}
+
+model PaymentTransaction {
+  id                 String        @id @default(cuid())
+  merchantId         String
+  externalPaymentId  String
+  amount             Int
+  currency           String
+  status             PaymentStatus
+  failureCode        String?
+  failureReason      String?
+  customerEmail      String?
+  metadata           Json
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  merchant           Merchant      @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@unique([merchantId, externalPaymentId])
+  @@index([merchantId, status, createdAt])
+}
+
+model PaymentEvent {
+  id          String    @id @default(cuid())
+  eventId     String    @unique
+  merchantId  String
+  paymentId   String?
+  type        String
+  source      String
+  occurredAt  DateTime
+  payload     Json
+  createdAt   DateTime  @default(now())
+  merchant    Merchant  @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, type, occurredAt])
+}
+
+model Recommendation {
+  id                String    @id
+  merchantId        String
+  title             String
+  summary           String
+  impactEstimateUsd Float
+  createdAt         DateTime
+  merchant          Merchant  @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, createdAt])
+}

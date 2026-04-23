@@ -1,0 +1,79 @@
+# ClickProcessing
+
+Payment Recovery + Checkout Intelligence for small and mid-size merchants.
+
+## Company Path
+
+Build sequence:
+
+1. Tool on top of existing processors (Stripe first)
+2. Payment operations platform
+3. Processor orchestration/routing layer
+4. Higher-trust mid-market infrastructure platform
+
+This repository currently implements **Stage 0 foundation** for that path.
+
+## Core Product Promise
+
+- increase successful payments
+- recover failed revenue
+- improve merchant cash-flow visibility
+- reduce operator overhead
+
+## Architecture Principles
+
+- no raw card data handling in platform app services
+- event-driven payment lifecycle
+- processor adapter abstraction from day one
+- idempotent webhook handling
+- modular package boundaries for parallel feature delivery
+
+## Repo Structure
+
+```
+/apps
+  /web
+  /checkout
+  /admin
+/packages
+  /ui
+  /db
+  /auth
+  /payments-core
+  /processor-stripe
+  /processor-shared
+  /analytics
+  /notifications
+  /recommendations
+  /types
+/docs
+  /architecture
+  /runbooks
+  /product-specs
+/scripts
+  /seed
+  /migrations
+  /dev-tools
+```
+
+## Quick Start
+
+1. Install deps: `corepack pnpm install`
+2. Copy env: `cp .env.example .env` (Windows PowerShell: `Copy-Item .env.example .env`)
+3. Generate Prisma client: `corepack pnpm db:generate`
+4. Run apps: `corepack pnpm dev`
+
+Ports:
+
+- web: `http://localhost:3000`
+- checkout: `http://localhost:3001`
+- admin: `http://localhost:3002`
+
+## Documentation
+
+- [Stage 0 Product Spec](./docs/product-specs/stage-0-foundation.md)
+- [Codex Sprint Brief Template](./docs/product-specs/codex-sprint-brief-template.md)
+- [Architecture Overview](./docs/architecture/README.md)
+- [Webhook Runbook](./docs/runbooks/webhook-ingestion.md)
+- [System Architecture (long form)](./docs/02-system-architecture.md)
+- [Data Model and Events](./docs/03-data-model-and-events.md)

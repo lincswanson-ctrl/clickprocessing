@@ -1,0 +1,24 @@
+{
+  "name": "@apps/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"No tests yet in @apps/web\"",
+    "lint": "echo \"No lint configured\""
+  },
+  "dependencies": {
+    "@platform/analytics": "workspace:*",
+    "@platform/payments-core": "workspace:*",
+    "@platform/processor-stripe": "workspace:*",
+    "@platform/recommendations": "workspace:*",
+    "@platform/types": "workspace:*",
+    "@platform/ui": "workspace:*",
+    "next": "^15.3.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

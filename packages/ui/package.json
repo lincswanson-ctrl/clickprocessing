@@ -1,0 +1,17 @@
+{
+  "name": "@platform/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"No tests in @platform/ui\"",
+    "lint": "echo \"No lint configured\""
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

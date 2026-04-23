@@ -1,0 +1,19 @@
+{
+  "name": "@apps/checkout",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"No tests yet in @apps/checkout\"",
+    "lint": "echo \"No lint configured\""
+  },
+  "dependencies": {
+    "@platform/ui": "workspace:*",
+    "next": "^15.3.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

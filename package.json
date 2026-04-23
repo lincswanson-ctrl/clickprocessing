@@ -1,0 +1,28 @@
+{
+  "name": "clickprocessing",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.17.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "corepack pnpm --filter @apps/web --filter @apps/checkout --filter @apps/admin -r --parallel run dev",
+    "build": "corepack pnpm -r run build",
+    "typecheck": "corepack pnpm -r run typecheck",
+    "test": "corepack pnpm -r run test",
+    "lint": "corepack pnpm -r run lint",
+    "format": "prettier --write .",
+    "db:generate": "corepack pnpm --filter @platform/db prisma:generate",
+    "db:migrate": "corepack pnpm --filter @platform/db prisma:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.31",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.8"
+  }
+}
